@@ -173,7 +173,7 @@ $('out').onclick=async()=>{if(seats.some(x=>x.jugador===uid))await db.rpc('salir
 $('sit').onclick=()=>rpc(seats.some(x=>x.jugador===uid)?'salir':'unirse');
 $('spin').onclick=()=>{$('spin').disabled=true;rpc('girar')};
 $('form').onsubmit=async e=>{e.preventDefault();if(await rpc('depositar',{p_monto:+v('amt'),p_ref:v('ref')})){$('form').reset();say('Pago enviado. Esperando aprobación.')}};
-$('wd').onsubmit=async e=>{e.preventDefault();if(await rpc('retirar',{p_monto:+v('wamt'),p_tel:v('wtel'),p_banco:v('wbank')})){$('wd').reset();say('Retiro solicitado.')}};
+$('wd').onsubmit=async e=>{e.preventDefault();const m=+v('wamt');if(m>+(me?.saldo||0))return alert('Saldo insuficiente. Disponible: '+F(me?.saldo||0));if(await rpc('retirar',{p_monto:m,p_tel:v('wtel'),p_banco:v('wbank')})){$('wd').reset();alert('Retiro solicitado.')}else alert($('msg').textContent)};
 $('cfg').onsubmit=async e=>{e.preventDefault();if(await rpc('admin_montos',{p_apuesta:+v('cbet'),p_pozo:+v('cpot')}))$('cmsg').textContent='Guardado.'};
 $('copy').onclick=()=>navigator.clipboard.writeText('0105 04146009235 18402617').then(()=>say('Datos copiados.'),()=>say('Mantén pulsados los datos para copiar.'));
 $('switch').onclick=()=>{if(!me?.es_admin)return say('Solo para el administrador.');const a=$('admin').hidden;$('admin').hidden=!a;$('game').hidden=a;$('switch').textContent=a?'Volver al juego':'admin';tick()};
