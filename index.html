@@ -145,7 +145,7 @@ async function tick(){if(busy||loading)return;loading=true;try{
 }finally{loading=false}}
 function draw(){if(!state)return;const a=+state.apuesta,sit=seats.some(x=>x.jugador===uid),mine=sit&&state.turno===uid;
  $('pot').textContent=F(state.pozo);$('mine').textContent=F(me?.saldo||0);$('who').textContent=me?`${me.nombre}, tu saldo`:'Tu saldo';
- $('rules').textContent=`Cada giro cuesta ${F(a)} y necesitas ${F(2*a)} para girar.`;$('first').textContent=`La primera recarga es de ${F(3*a)} como mínimo.`;
+ $('rules').textContent=`Girar no cuesta, pagas solo si sale Pon. Necesitas ${F(2*a)} para girar. Toma todo sale 1 de cada 30.`;
  $('spin').disabled=!mine;const t=seats.find(x=>x.jugador===state.turno);$('spin').textContent=mine?'Girar, es tu turno':t?`Turno de ${t.nombre}`:'Girar el trompo';
  $('sit').hidden=!me;$('sit').textContent=sit?'Salir de la mesa':'Sentarme en la mesa';
  $('players').textContent='';if(me)el('div','pl',`En la mesa (${seats.length}/10): ${seats.map(x=>x.nombre).join(', ')||'nadie'}`,$('players'));
