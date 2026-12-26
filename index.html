@@ -179,5 +179,39 @@ $('copy').onclick=()=>navigator.clipboard.writeText('0105 04146009235 18402617')
 $('switch').onclick=()=>{if(!me?.es_admin)return say('Solo para el administrador.');const a=$('admin').hidden;$('admin').hidden=!a;$('game').hidden=a;$('switch').textContent=a?'Volver al juego':'admin';tick()};
 tick();setInterval(tick,2500);
 </script>
+ <script>
+(()=>{
+let ac;
+const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+addEventListener('pointerdown',ctx);
+function tono(f,t,d,tipo='triangle',vol=.2,fin){const c=ctx(),o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;
+ o.type=tipo;o.frequency.setValueAtTime(f,s);if(fin)o.frequency.exponentialRampToValueAtTime(fin,s+d);
+ g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(vol,s+.03);g.gain.exponentialRampToValueAtTime(.001,s+d);
+ o.connect(g).connect(c.destination);o.start(s);o.stop(s+d)}
+function palmada(t,vol){const c=ctx(),b=c.createBuffer(1,c.sampleRate*.04,c.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);
+ const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=b;f.type='bandpass';f.frequency.value=900+Math.random()*1800;g.gain.value=vol;
+ n.connect(f).connect(g).connect(c.destination);n.start(c.currentTime+t)}
+const ruleta=()=>{for(let t=0,p=.05;t<4.5;t+=p,p*=1.055)tono(1100,t,.035,'square',.08)};
+const triunfo=()=>[523,659,784,1047].forEach((f,i)=>tono(f,i*.14,i===3?.7:.18,'triangle',.3));
+const lamento=()=>[196,233,277,311].forEach((f,i)=>tono(f,i*.05,1.6,'sawtooth',.07,f*.6));
+const aplausos=d=>{for(let i=0;i<d*90;i++)palmada(Math.random()*d,.25+Math.random()*.4)};
+const show=()=>{for(let i=0;i<20;i++)palmada(i*.04,.5);[523,523,523,659,784,659,784,1047].forEach((f,i)=>{tono(f,.8+i*.18,i===7?1.4:.2,'square',.12);tono(f/2,.8+i*.18,i===7?1.4:.2,'triangle',.2)});setTimeout(()=>aplausos(3),2000)};
+function cartel(txt,ms){const d=document.createElement('div');d.textContent=txt;
+ d.style.cssText='position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:85%;max-width:380px;z-index:99;padding:24px;border-radius:18px;background:#121212;border:3px solid #FFD700;color:#FFD700;font:900 1.7rem Cinzel,serif;text-align:center;white-space:pre-line;box-shadow:0 0 40px #FFD700';
+ d.onclick=()=>d.remove();document.body.append(d);setTimeout(()=>d.remove(),ms)}
+const original=animate;
+animate=function(g){
+ const a=+state.apuesta,pozo=+state.pozo,r=g.resultado,quien=seats.find(s=>s.jugador===g.jugador)?.nombre||'Jugador';
+ original(g);ruleta();
+ setTimeout(()=>{
+  if(r==='Toma todo'){show();cartel(`🏆\n¡TOMA TODO!\n${quien} gana ${F(pozo)}`,6000)}
+  else if(r.startsWith('Toma')){triunfo();cartel(`🎉 ${quien} gana\n${F(Math.min(r==='Toma 1'?a:2*a,pozo))}`,3500)}
+  else if(r.startsWith('Pon')){lamento();cartel(`😩 ${quien}\n${r.toUpperCase()}`,3000)}
+  else{aplausos(2.5);cartel('👏 ¡Todos ponen!',3000)}
+ },4600)
+};
+})();
+ </script>
 </body>
 </html>
