@@ -165,7 +165,7 @@ async function admin(){const c=(await db.from('config').select('*').single()).da
  if(!me&&(f==='form'||f==='wd'))return say('Primero regístrate o entra.');open=open===f?'':f;draw()});
 $('reg').onsubmit=async e=>{e.preventDefault();const c={email:email(v('rtel')),password:$('rpin').value};
  let {data,error}=await db.auth.signUp(c);if(error)({data,error}=await db.auth.signInWithPassword(c));
- if(error||!data.session)return say('No se pudo crear la cuenta. Revisa la clave.');
+ if(error||!data.session)return say(error?.message||'Confirm email sigue activado');
  if(await rpc('registrar',{p_nombre:v('rname'),p_cedula:v('rced'),p_tel:v('rtel'),p_mayor:$('age').checked})){open='';say('Cuenta creada.');draw()}};
 $('login').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:email(v('ltel')),password:$('lpin').value});
  if(error)return say('Teléfono o clave incorrectos.');open='';say('Bienvenido.');tick()};
