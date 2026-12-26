@@ -119,7 +119,7 @@ button{background:#D90429}#spin{background:#FFD700;color:#121212}.alt{background
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // PON AQUÍ TUS DATOS (la clave anon es pública; la service_role NUNCA)
-const db=supabase.createClient('https://https://efzmvweowipastbdwqxx.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmem12d2Vvd2lwYXN0YmR3cXh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDY2NjIsImV4cCI6MjExMzg4MjY2Mn0.atcx4RHOdZZkvoza021wk3hOjk1X_HGikh77Xu1m7Qg');
+const db=supabase.createClient('https://efzmvweowipastbdwqxx.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmem12d2Vvd2lwYXN0YmR3cXh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDY2NjIsImV4cCI6MjExMzg4MjY2Mn0.atcx4RHOdZZkvoza021wk3hOjk1X_HGikh77Xu1m7Qg');
 const $=id=>document.getElementById(id),F=n=>Number(n).toLocaleString('es-VE')+' Bs',v=id=>$(id).value.trim(),say=t=>$('msg').textContent=t;
 const O=['Toma 1','Pon 2','Toma todo','Pon 1','Toma 2','Todos ponen'];
 let me=null,uid=null,open='',busy=false,angle=0,last=null,state=null,seats=[],loading=false;
