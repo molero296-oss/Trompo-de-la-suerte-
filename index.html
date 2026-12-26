@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Trompo de la Suerte</title>
+<meta name="claude:search" content="Demostración del juego del trompo o pirinola con un trompo de madera en 3D y apuestas simuladas en bolívares. El jugador registra un pago, un administrador lo aprueba y luego gira. No mueve dinero real.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--titulo:'Cinzel',Georgia,serif;--texto:'Montserrat',system-ui,sans-serif;--bg:#0f4a3c;--panel:#fff8e8;--ink:#23180f;--gold:#f4bd3a;--red:#b3261e}
+*{box-sizing:inherit}body{margin:0;background:radial-gradient(circle at 50% 28%,#1b7a61,var(--bg) 65%) var(--bg);color:#fff8e8;font:16px/1.45 var(--texto);min-height:100%}
+main{max-width:440px;margin:auto;padding:18px;text-align:center}
+h1{font:2.1rem/1.1 var(--titulo);color:var(--gold);margin:0}h2{font:1.2rem var(--titulo);margin:0 0 8px}
+#pot{font:2.4rem var(--titulo)}
+#stage{height:330px;perspective:800px;position:relative;margin-top:10px}
+#shadow{position:absolute;bottom:14px;left:50%;width:170px;height:34px;margin-left:-85px;border-radius:50%;background:#0007;filter:blur(8px)}
+#wob,#top{position:absolute;left:50%;top:100px;width:0;height:0;transform-style:preserve-3d}
+#top{top:0;transform:rotateY(0);transition:transform 4.5s cubic-bezier(.12,.7,.18,1)}
+#tilt{position:absolute;left:50%;top:0;transform-style:preserve-3d;transform:rotateX(-20deg)}
+#wob{left:0;top:100px;transform-origin:0 170px}
+.spin{animation:w .5s ease-in-out infinite}@keyframes w{25%{transform:rotateZ(5deg)}75%{transform:rotateZ(-5deg)}}
+.f,.c,.s,.cap{position:absolute;backface-visibility:hidden}
+.f{width:91px;height:90px;left:-45.5px;transform-origin:50% 50%;display:flex;align-items:center;justify-content:center;font:1.15rem/1.15 var(--titulo);color:#3a1d08;border-inline:2px solid #6b3710;background:repeating-linear-gradient(93deg,#0000 0 9px,#7a3f1330 10px 12px),linear-gradient(#f1bd73,#c47c35)}
+.c{width:91px;height:115px;left:-45.5px;top:90px;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#a8602a,#4d240b)}
+.cap{width:182px;height:158px;left:-91px;top:-79px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:repeating-radial-gradient(circle,#e8ae62 0 9px,#bd7532 10px 12px);transform:rotateX(90deg)}
+.s{width:26px;height:65px;left:-13px;top:-65px;backface-visibility:visible;border-radius:13px 13px 0 0;background:linear-gradient(90deg,#5c0f0b,#e0483b,#5c0f0b)}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px;margin-top:14px;text-align:left}
+input,button{font:inherit;width:100%;padding:12px;border-radius:10px;margin-top:8px}
+input{border:2px solid #d8c7a4;background:#fff;color:var(--ink)}
+button{border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#spin{background:var(--gold);color:var(--ink);font:1.3rem var(--titulo)}
+#msg{font-weight:700;min-height:3em}.alt{background:none;color:#fff8e8;border:1px solid #fff8e860}
+.req{border-top:1px solid #d8c7a4;padding:10px 0}.req button{width:48%;margin-right:2%}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}#top{transition-duration:1s}}
+.pl{padding:8px;border-radius:10px;border:2px solid #fff8e840;margin-top:6px}.pl.on{border-color:var(--gold);font-weight:700}
+body{background:radial-gradient(circle at 50% 25%,#14603b,#0B3B24 55%,#121212) #0B3B24}
+h1,h2,#pot,#mine{color:#FFD700}
+.card{background:#121212;color:#fff;border:1px solid #FFD700}
+input,select{background:#1e1e1e;color:#fff;border:1px solid #6d6020}
+select{font:inherit;width:100%;padding:12px;border-radius:10px;margin-top:8px}
+button{background:#D90429}#spin{background:#FFD700;color:#121212}.alt{background:none}
+.f{border:3px solid #FFD700;background:#D90429;color:#fff;text-transform:uppercase;font-size:1rem}
+.f.win{background:#2EC4B6;color:#06231f}
+.f.all{box-shadow:inset 0 0 18px #fff,inset 0 0 6px #FFD700;font-weight:900;font-size:1.25rem}
+.c{background:linear-gradient(#FFD700,#6b5200)}
+.cap{background:repeating-radial-gradient(circle,#FFD700 0 9px,#a88400 10px 12px)}
+.req{border-color:#444}
+#datos{font-weight:700;user-select:all;margin:6px 0}
+#brand{display:flex;align-items:center;justify-content:center;gap:8px}#brand h1{font-size:1.6rem}
+.tp{width:40px;flex:none;animation:brillo 1.8s ease-in-out infinite alternate}
+@keyframes brillo{from{filter:drop-shadow(0 0 2px #FFD700)}to{filter:drop-shadow(0 0 12px #FFD700) brightness(1.2)}}
+@media(prefers-reduced-motion:reduce){.tp{animation:none;filter:drop-shadow(0 0 8px #FFD700)}}
+.row{display:flex;justify-content:space-between}.row button{width:44%}#rbtn{background:#121212;border:1px solid #FFD700;color:#FFD700}
+#switch{width:auto;border:0;opacity:.25;font-size:.8rem;margin-top:30px}#switch:focus-visible,#switch:hover{opacity:.8}
+#cfg label{display:block}
+</style>
+</head>
+<body>
+<main>
+<div id="brand"><svg class="tp" viewBox="0 0 40 50" aria-hidden="true"><path fill="#b8860b" d="M17 2h6v12h-6z"/><path fill="#FFD700" d="M5 14h30v16L20 48 5 30z"/><path fill="#fff6b0" d="M10 16h6v15l4 12-10-13z"/><path fill="#D90429" d="M5 25h30v5H5z"/></svg><h1>El Trompo de la Suerte</h1><svg class="tp" viewBox="0 0 40 50" aria-hidden="true"><path fill="#b8860b" d="M17 2h6v12h-6z"/><path fill="#FFD700" d="M5 14h30v16L20 48 5 30z"/><path fill="#fff6b0" d="M10 16h6v15l4 12-10-13z"/><path fill="#D90429" d="M5 25h30v5H5z"/></svg></div>
+<div id="game">
+ <div>Pozo en juego</div><div id="pot"></div>
+ <div class="card" style="text-align:center"><div id="who">Tu saldo</div><b id="mine" style="font:2rem var(--titulo)">0 Bs</b></div>
+ <div id="stage"><div id="shadow"></div><div id="tilt"><div id="wob"><div id="top"></div></div></div></div>
+ <details class="pl"><summary>Reglas del juego</summary><span id="rules"></span> Probabilidades: Toma todo, 1 en 30. Las otras cinco opciones, 19,3% cada una. De lo que va al pozo, el 30% es comisión de la casa.</details>
+ <div id="players"></div>
+ <div id="msg" role="status">Regístrate para jugar.</div>
+ <button id="spin" disabled>Girar el trompo</button>
+ <button id="sit" type="button" hidden></button>
+ <div class="row"><button id="dbtn" type="button">Depositar</button><button id="rbtn" type="button">Retirar</button></div>
+ <div class="row" id="access"><button id="regbtn" type="button">Registrarme</button><button id="logbtn" type="button">Entrar</button></div>
+ <form class="card" id="reg" hidden>
+  <h2>Crear cuenta</h2>
+  <input id="rname" placeholder="Nombre y apellido" aria-label="Nombre" required>
+  <input id="rced" placeholder="Cédula" aria-label="Cédula" required>
+  <input id="rtel" placeholder="Teléfono" aria-label="Teléfono" inputmode="tel" required>
+  <input id="rpin" type="password" placeholder="Clave (mínimo 6 caracteres)" aria-label="Clave" minlength="6" required>
+  <label><input id="age" type="checkbox" style="width:auto" required> Soy mayor de 18 años</label>
+  <button>Crear mi cuenta</button>
+ </form>
+ <form class="card" id="login" hidden>
+  <h2>Entrar</h2>
+  <input id="ltel" placeholder="Teléfono" aria-label="Teléfono" inputmode="tel" required>
+  <input id="lpin" type="password" placeholder="Clave" aria-label="Clave" required>
+  <button>Entrar</button>
+ </form>
+ <form class="card" id="form" hidden>
+  <h2>Recargar saldo</h2>
+  <div>Haz tu pago móvil a estos datos:</div>
+  <div id="datos">Banco Mercantil (0105)<br>Teléfono 04146009235<br>Cédula 18402617</div>
+  <button type="button" id="copy">Copiar datos de pago</button>
+  <div id="first"></div>
+  <input id="amt" type="number" min="1" value="900" aria-label="Monto en Bs" required>
+  <input id="ref" placeholder="Número de referencia" aria-label="Referencia" inputmode="numeric" required>
+  <button>Enviar pago para aprobación</button>
+ </form>
+ <form class="card" id="wd" hidden>
+  <h2>Retirar saldo</h2>
+  
+  <input id="wtel" placeholder="Teléfono del pago móvil" aria-label="Teléfono del pago móvil" inputmode="tel" required>
+  <select id="wbank" aria-label="Banco" required><option value="">Elige tu banco</option><option>0102 Venezuela</option><option>0105 Mercantil</option><option>0108 Provincial</option><option>0114 Bancaribe</option><option>0115 Exterior</option><option>0134 Banesco</option><option>0138 Plaza</option><option>0151 BFC</option><option>0175 Bicentenario</option><option>0191 BNC</option></select>
+  <input id="wamt" type="number" min="1" placeholder="Monto a retirar (Bs)" aria-label="Monto a retirar" required>
+  <button>Solicitar retiro</button>
+ </form>
+ <button class="alt" id="out" type="button" hidden>Cerrar sesión</button>
+</div>
+<div id="admin" hidden>
+ <form class="card" id="cfg"><h2>Montos</h2>
+  <label>Apuesta principal (Bs)<input id="cbet" type="number" min="10" step="10" value="300" required></label>
+  <label>Pozo (Bs)<input id="cpot" type="number" min="100" step="10" value="3000" required></label>
+  <button>Guardar cambios</button><div id="cmsg" role="status"></div></form>
+ <div class="card"><h2>Cuenta de la casa</h2><b id="house"></b></div>
+ <div class="card"><h2>Pagos por aprobar</h2><div id="reqs"></div></div>
+ <div class="card"><h2>Movimientos</h2><div id="log"></div></div>
+</div>
+<button class="alt" id="switch">admin</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// PON AQUÍ TUS DATOS (la clave anon es pública; la service_role NUNCA)
+const db=supabase.createClient('https://TU-PROYECTO.supabase.co','TU_CLAVE_ANON');
+const $=id=>document.getElementById(id),F=n=>Number(n).toLocaleString('es-VE')+' Bs',v=id=>$(id).value.trim(),say=t=>$('msg').textContent=t;
+const O=['Toma 1','Pon 2','Toma todo','Pon 1','Toma 2','Todos ponen'];
+let me=null,uid=null,open='',busy=false,angle=0,last=null,state=null,seats=[],loading=false;
+function el(tag,cls,text,parent){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+O.forEach((o,i)=>{el('div','f'+(o.startsWith('Toma')?' win':'')+(o==='Toma todo'?' all':''),o,$('top')).style.transform=`rotateY(${i*60}deg) translateZ(78.8px)`;
+ el('div','c','',$('top')).style.transform=`rotateY(${i*60}deg) translateZ(78.8px) rotateX(-43deg)`});
+el('div','cap','',$('top'));[0,60,120].forEach(a=>el('div','s','',$('top')).style.transform=`rotateY(${a}deg)`);
+async function rpc(n,a){const {error}=await db.rpc(n,a);
+ if(error)say(error.message.includes('ref_unica')?'Esa referencia ya fue enviada.':error.message);await tick();return !error}
+const email=t=>t.replace(/\D/g,'')+'@trompo.app';
+function animate(g){busy=true;const k=O.indexOf(g.resultado),who=seats.find(s=>s.jugador===g.jugador)?.nombre||'Jugador';
+ angle=Math.ceil(angle/360)*360+2160-k*60;$('top').style.transform=`rotateY(${angle}deg)`;$('wob').classList.add('spin');$('spin').disabled=true;say(`Gira ${who}…`);
+ setTimeout(()=>{busy=false;$('wob').classList.remove('spin');say(`${who}: ${g.resultado}`);tick()},4600)}
+async function tick(){if(busy||loading)return;loading=true;try{
+ const s=(await db.auth.getSession()).data.session;uid=s?.user.id||null;
+ if(uid){const g=(await db.from('giros').select('*').order('id',{ascending:false}).limit(1)).data?.[0];
+  seats=(await db.from('mesa_nombres').select('*').order('orden')).data||[];
+  if(last!==null&&g&&g.id>last){last=g.id;return animate(g)}last=g?.id||0;
+  me=(await db.from('jugadores').select('*').eq('id',uid).maybeSingle()).data}else{me=null;seats=[];last=null}
+ state=(await db.from('mesa_publica').select('*').single()).data;draw();
+ if(!$('admin').hidden)await admin();
+ if(state&&seats.some(x=>x.jugador===uid)&&(!state.turno||Date.now()-new Date(state.turno_desde)>21000))await db.rpc('pasar_turno');
+}finally{loading=false}}
+function draw(){if(!state)return;const a=+state.apuesta,sit=seats.some(x=>x.jugador===uid),mine=sit&&state.turno===uid;
+ $('pot').textContent=F(state.pozo);$('mine').textContent=F(me?.saldo||0);$('who').textContent=me?`${me.nombre}, tu saldo`:'Tu saldo';
+ $('rules').textContent=`Cada giro cuesta ${F(a)} y necesitas ${F(2*a)} para girar.`;$('first').textContent=`La primera recarga es de ${F(3*a)} como mínimo.`;
+ $('spin').disabled=!mine;const t=seats.find(x=>x.jugador===state.turno);$('spin').textContent=mine?'Girar, es tu turno':t?`Turno de ${t.nombre}`:'Girar el trompo';
+ $('sit').hidden=!me;$('sit').textContent=sit?'Salir de la mesa':'Sentarme en la mesa';
+ $('players').textContent='';if(me)el('div','pl',`En la mesa (${seats.length}/10): ${seats.map(x=>x.nombre).join(', ')||'nadie'}`,$('players'));
+ $('access').hidden=!!me;$('out').hidden=!uid;
+ for(const [id,need] of [['reg',false],['login',false],['form',true],['wd',true]])$(id).hidden=need!==!!me||open!==id}
+async function admin(){const c=(await db.from('config').select('*').single()).data;if(!c)return;
+ $('house').textContent=F(c.casa);
+ if(!$('cbet').dataset.ok){$('cbet').value=c.apuesta;$('cpot').value=c.pozo;$('cbet').dataset.ok=1}
+ const p=(await db.from('pagos').select('*,jugadores(nombre)').eq('estado','pendiente').order('id')).data||[];
+ $('reqs').textContent=p.length?'':'No hay pagos pendientes.';
+ p.forEach(r=>{const b=el('div','req',`${r.tipo.toUpperCase()} ${F(r.monto)} de ${r.jugadores.nombre}. `+(r.tipo==='deposito'?`Ref. ${r.referencia}`:`${r.banco}, ${r.telefono}, C.I. ${r.cedula}`),$('reqs'));
+  el('button','',r.tipo==='retiro'?'Ya pagué':'Aprobar',b).onclick=()=>rpc('resolver_pago',{p_id:r.id,p_ok:true});
+  el('button','','Rechazar',b).onclick=()=>rpc('resolver_pago',{p_id:r.id,p_ok:false})});
+ const g=(await db.from('giros').select('*').order('id',{ascending:false}).limit(15)).data||[];
+ $('log').textContent='';g.forEach(x=>el('div','req',`${new Date(x.creado).toLocaleTimeString('es-VE')}: ${x.resultado}`,$('log')))}
+[['dbtn','form'],['rbtn','wd'],['regbtn','reg'],['logbtn','login']].forEach(([b,f])=>$(b).onclick=()=>{
+ if(!me&&(f==='form'||f==='wd'))return say('Primero regístrate o entra.');open=open===f?'':f;draw()});
+$('reg').onsubmit=async e=>{e.preventDefault();const c={email:email(v('rtel')),password:$('rpin').value};
+ let {data,error}=await db.auth.signUp(c);if(error)({data,error}=await db.auth.signInWithPassword(c));
+ if(error||!data.session)return say('No se pudo crear la cuenta. Revisa la clave.');
+ if(await rpc('registrar',{p_nombre:v('rname'),p_cedula:v('rced'),p_tel:v('rtel'),p_mayor:$('age').checked})){open='';say('Cuenta creada.');draw()}};
+$('login').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:email(v('ltel')),password:$('lpin').value});
+ if(error)return say('Teléfono o clave incorrectos.');open='';say('Bienvenido.');tick()};
+$('out').onclick=async()=>{if(seats.some(x=>x.jugador===uid))await db.rpc('salir');await db.auth.signOut();say('Sesión cerrada.');tick()};
+$('sit').onclick=()=>rpc(seats.some(x=>x.jugador===uid)?'salir':'unirse');
+$('spin').onclick=()=>{$('spin').disabled=true;rpc('girar')};
+$('form').onsubmit=async e=>{e.preventDefault();if(await rpc('depositar',{p_monto:+v('amt'),p_ref:v('ref')})){$('form').reset();say('Pago enviado. Esperando aprobación.')}};
+$('wd').onsubmit=async e=>{e.preventDefault();if(await rpc('retirar',{p_monto:+v('wamt'),p_tel:v('wtel'),p_banco:v('wbank')})){$('wd').reset();say('Retiro solicitado.')}};
+$('cfg').onsubmit=async e=>{e.preventDefault();if(await rpc('admin_montos',{p_apuesta:+v('cbet'),p_pozo:+v('cpot')}))$('cmsg').textContent='Guardado.'};
+$('copy').onclick=()=>navigator.clipboard.writeText('0105 04146009235 18402617').then(()=>say('Datos copiados.'),()=>say('Mantén pulsados los datos para copiar.'));
+$('switch').onclick=()=>{if(!me?.es_admin)return say('Solo para el administrador.');const a=$('admin').hidden;$('admin').hidden=!a;$('game').hidden=a;$('switch').textContent=a?'Volver al juego':'admin';tick()};
+tick();setInterval(tick,2500);
+</script>
+</body>
+</html>
