@@ -227,5 +227,10 @@ button{background:#7e39c6;color:#fff}
 .pl{border-color:#564a85}.pl.on{border-color:#9bd13c}
 #switch{background:none}
  </style>
+<script>
+const soloAdmin=()=>$('switch').hidden=!me?.es_admin;
+soloAdmin();
+setInterval(soloAdmin,500);
+</script> 
 </body>
 </html>
