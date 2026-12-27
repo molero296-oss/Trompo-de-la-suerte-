@@ -15,7 +15,7 @@ h1{font:2.1rem/1.1 var(--titulo);color:var(--gold);margin:0}h2{font:1.2rem var(-
 #stage{height:330px;perspective:800px;position:relative;margin-top:10px}
 #shadow{position:absolute;bottom:14px;left:50%;width:170px;height:34px;margin-left:-85px;border-radius:50%;background:#0007;filter:blur(8px)}
 #wob,#top{position:absolute;left:50%;top:100px;width:0;height:0;transform-style:preserve-3d}
-#top{top:0;transform:rotateY(0);transition:transform 4.5s cubic-bezier(.12,.7,.18,1)}
+#top{top:0;transform:rotateY(0);transition:transform 6s cubic-bezier(.12,.7,.18,1)}
 #tilt{position:absolute;left:50%;top:0;transform-style:preserve-3d;transform:rotateX(-20deg)}
 #wob{left:0;top:100px;transform-origin:0 170px}
 .spin{animation:w .5s ease-in-out infinite}@keyframes w{25%{transform:rotateZ(5deg)}75%{transform:rotateZ(-5deg)}}
@@ -132,7 +132,7 @@ async function rpc(n,a){const {error}=await db.rpc(n,a);
 const email=t=>t.replace(/\D/g,'')+'@trompo.app';
 function animate(g){busy=true;const k=O.indexOf(g.resultado),who=seats.find(s=>s.jugador===g.jugador)?.nombre||'Jugador';
  angle=Math.ceil(angle/360)*360+2160-k*60;$('top').style.transform=`rotateY(${angle}deg)`;$('wob').classList.add('spin');$('spin').disabled=true;say(`Gira ${who}…`);
- setTimeout(()=>{busy=false;$('wob').classList.remove('spin');say(`${who}: ${g.resultado}`);tick()},4600)}
+ setTimeout(()=>{busy=false;$('wob').classList.remove('spin');say(`${who}: ${g.resultado}`);tick()},6100)}
 async function tick(){if(busy||loading)return;loading=true;try{
  const s=(await db.auth.getSession()).data.session;uid=s?.user.id||null;
  if(uid){const g=(await db.from('giros').select('*').order('id',{ascending:false}).limit(1)).data?.[0];
@@ -192,7 +192,7 @@ function palmada(t,vol){const c=ctx(),b=c.createBuffer(1,c.sampleRate*.04,c.samp
  for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);
  const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=b;f.type='bandpass';f.frequency.value=900+Math.random()*1800;g.gain.value=vol;
  n.connect(f).connect(g).connect(c.destination);n.start(c.currentTime+t)}
-const ruleta=()=>{for(let t=0,p=.05;t<4.5;t+=p,p*=1.055)tono(1100,t,.035,'square',.08)};
+const ruleta=()=>{for(let t=0,p=.05;t<6;t+=p,p*=1.055)tono(1100,t,.035,'square',.08)};
 const triunfo=()=>[523,659,784,1047].forEach((f,i)=>tono(f,i*.14,i===3?.7:.18,'triangle',.3));
 const lamento=()=>[196,233,277,311].forEach((f,i)=>tono(f,i*.05,1.6,'sawtooth',.07,f*.6));
 const aplausos=d=>{for(let i=0;i<d*90;i++)palmada(Math.random()*d,.25+Math.random()*.4)};
@@ -209,7 +209,7 @@ animate=function(g){
   else if(r.startsWith('Toma')){triunfo();cartel(`🎉 ${quien} gana\n${F(Math.min(r==='Toma 1'?a:2*a,pozo))}`,3500)}
   else if(r.startsWith('Pon')){lamento();cartel(`😩 ${quien}\n${r.toUpperCase()}`,3000)}
   else{aplausos(2.5);cartel('👏 ¡Todos ponen!',3000)}
- },4600)
+ },6100)
 };
 })();
  </script>
